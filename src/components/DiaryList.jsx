@@ -3,28 +3,26 @@ import './DiaryList.css'
 import DiaryItem from './DiaryItem'
 import Button from './Button'
 import { useNavigate } from 'react-router-dom'
+const DiaryList = ({ data }) => {
+    const nav = useNavigate()
+    const [sortType, setSortType] = useState('latest')
 
-
-const DiaryList = ({data}) => {
-
-    const nav = useNavigate();
-    const [sortType, setSortType] = useState('latest'); 
     const onChangeSortType = (e) => {
         setSortType(e.target.value)
     }
 
     const getSortedData = () => {
-        return data.toSorted((a,b) => {
-            if(sortType == 'oldest') {
+        return data.toSorted((a, b) => {
+            if (sortType == 'oldest') {
                 return Number(a.createdDate) - Number(b.createdDate)
             } else {
                 return Number(b.createdDate) - Number(a.createdDate)
+
             }
         })
     }
 
-    const sortData = getSortedData();
-
+    const sortData = getSortedData()
     return (
         <div className='DiaryList'>
             <div className="menu-bar">
@@ -35,9 +33,9 @@ const DiaryList = ({data}) => {
                 <Button text="새 일기 쓰기" type="POSITIVE" onClick={() => nav('/new')} />
             </div>
             <div className="list-wrapper">
-                {sortData.map((item)=>(
+                {sortData.map((item) => (
 
-                <DiaryItem key={item.id} {...item}/>
+                    <DiaryItem key={item.id} {...item} />
                 ))}
 
             </div>
