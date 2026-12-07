@@ -4,8 +4,10 @@ import Button from '../components/Button'
 import Editor from '../components/Editor'
 import { useNavigate } from 'react-router-dom'
 import { DiaryDispatchContext } from '../App'
+import useTitle from '../hooks/useTitle'
 
 const New = () => {
+  useTitle('새 일기 쓰기')
 
   const nav = useNavigate();
   const {onCreate} = useContext(DiaryDispatchContext);
